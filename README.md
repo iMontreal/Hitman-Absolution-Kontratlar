@@ -1,34 +1,11 @@
 # Hitman: Absolution Kontratlar
 
-Hitman: Absolution'un kapanan Kontratlar sunucularını yerel bilgisayarda taklit eden basit bir sunucu ve `dinput8.dll` kancası. Steam'deki `HMA.exe` (`1.0.447.0`) sürümü için hazırlandı.
+Hitman: Absolution'un kapanan Kontratlar modunu tekrar oynayabilmek için yaptığımız yerel sunucu ve `dinput8.dll` kancası. Steam sürümü (`1.0.447.0`) üzerinde çalışıyor.
 
-İki parçadan oluşuyor:
-- `src/Hook`: Oyun açılırken `dinput8.dll` ile araya girip `https://hm5.os.eidos.com/hm5` isteklerini `http://127.0.0.1:40147/hm5` adresine çeviriyor. `hook.ini` içinden başlangıç launcher ekranını kapatmak da mümkün.
-- `src/Server`: .NET 8 ile yazılmış yerel sunucu. Kontrat kaydetme, arama, skor ve para kazanma, silah/kıyafet açma isteklerini cevaplayıp verileri `Data/` klasöründe JSON olarak saklıyor. `http://127.0.0.1:40147` üzerinde ufak bir kontrol sayfası da açıyor.
+Kısaca ne yaptık:
+- Oyun açılırken `dinput8.dll` ile araya girip kapanan sunucu adresini (`https://hm5.os.eidos.com/hm5`) `http://127.0.0.1:40147/hm5` adresine yönlendirdik, açılıştaki launcher penceresini de `hook.ini` üzerinden kapatılabilir yaptık (`src/Hook`, C++20 x86).
+- .NET 8 ile oyunun beklediği Kontratlar API'sini yerel sunucu olarak yazdık; kontrat kurma, arama, skor/para kazanma, silah ve kıyafet açma yerel olarak çalışıyor (`src/Server`). Kayıtlar `Data/` altında JSON tutuluyor, `http://127.0.0.1:40147` adresinde de basit bir yönetim ekranı var.
 
-## Gerekenler
+Çalıştırmak için Windows ve .NET 8 ASP.NET Core Runtime yeterli (kendin derleyeceksen Visual Studio C++ x86 araçları ve CMake gerekir). `scripts\build_all.ps1` ile derleyip `dist\install_hook.ps1` ile oyunun klasörüne atabilirsin, `dist\Start-Contracts.bat` da sunucuyu açıp oyunu Steam'den başlatıyor.
 
-- Windows 10 / 11 (x64)
-- .NET 8 ASP.NET Core Runtime (derlemek için .NET SDK, CMake ve Visual Studio C++ x86 araçları)
-
-## Derleme ve Kurulum
-
-Derleyip testleri çalıştırmak için:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\build_all.ps1
-```
-
-Kancayı (`dinput8.dll` ve `hook.ini`) Steam klasörüne atmak için:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\dist\install_hook.ps1
-```
-
-Oyun farklı bir klasördeyse `-GameDir "D:\...\Hitman Absolution"` ekleyebilirsin. Kaldırmak için `-Uninstall` kullanman yeterli, oyunun kendi dosyalarına dokunmuyor.
-
-Oynamak için `dist\Start-Contracts.bat` dosyasını aç, sunucuyu başlatıp oyunu Steam'den açıyor.
-
-## Kaynaklar
-
-Protokol detayları için [Hitman-5-Server](https://github.com/LennardF1989/Hitman-5-Server) ve [Cobra](https://github.com/thepeacockproject/Cobra) projelerinden faydalandım, topluluk kontratı içe aktarma kısmı da [Hitman-Absolution-Contracts-Launcher](https://github.com/dadmehr47/Hitman-Absolution-Contracts-Launcher) hub yapısıyla uyumlu çalışıyor.
+Protokol ve endpoint yapısını çıkarırken [Hitman-5-Server](https://github.com/LennardF1989/Hitman-5-Server) ve [Cobra](https://github.com/thepeacockproject/Cobra) projelerinden faydalandık, topluluk kontratı uyumluluğu için de [Hitman-Absolution-Contracts-Launcher](https://github.com/dadmehr47/Hitman-Absolution-Contracts-Launcher) hub formatını baz aldık.
