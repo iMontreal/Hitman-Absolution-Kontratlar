@@ -1,0 +1,22 @@
+# Build outputs & local artifacts
+build/
+dist/
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.pdb
+*.log
+*.tmp
+
+# Runtime server data (Steam IDs, friend lists, personal telemetry, local contracts)
+Data/
+src/Server/Data/
+dist/Server/Data/
+users.json
+scores.json
+config.json
+requests.log
+hook.log
